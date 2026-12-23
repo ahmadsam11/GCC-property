@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<title>لوحة الإدارة | Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="config.js"></script>
+<script>if(window.APP_CONFIG&&window.APP_CONFIG.firebase){["app","database","auth"].forEach(function(m){document.write('<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-'+m+'-compat.js"><\/script>');});}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="react.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+  html, body { margin:0; padding:0; background:#F4F7FA; }
+  .f-display { font-family: 'Tajawal','Inter',sans-serif; }
+  .f-body { font-family: 'Tajawal','Inter',sans-serif; }
+  .no-scrollbar::-webkit-scrollbar { display:none; } .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  @keyframes riseIn { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:translateY(0);} } .rise { animation: riseIn .25s ease both; }
+  button { font-family: inherit; cursor: pointer; } input, select, textarea { font-family: inherit; }
+  #root { min-height:100vh; }
+  #boot { min-height:100vh; display:flex; align-items:center; justify-content:center; color:#5C6B7C; font-family:sans-serif; text-align:center; padding:20px; }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div id="root"><div id="boot">جاري تحميل لوحة الإدارة… / Loading admin…</div></div>
+<script>
+window.addEventListener('error', function (e) {
+  var r = document.getElementById('root');
+  if (r && !r.dataset.mounted) r.innerHTML = '<div id="boot"><div><b>⚠️ تعذر تحميل التطبيق / Could not load the app</b><br><small>تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.<br>Check your connection and reload.</small><br><code style="font-size:11px;direction:ltr;display:block;margin-top:8px">' + (e.message || '') + '</code></div></div>';
+});
+</script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var missing = [];
+  if (typeof React === "undefined" || typeof ReactDOM === "undefined") missing.push("react.bundle.js");
+  if (typeof AdminApp === "undefined") missing.push("app.js");
+  if (missing.length) {
+    var r = document.getElementById("root");
+    r.innerHTML = '<div id="boot"><div style="max-width:420px;line-height:1.9"><b>⚠️ ملفات ناقصة أو لم تُحمَّل: ' + missing.join(" , ") + '</b><br>ارفع كل ملفات المجلد معاً بنفس المستوى (index.html و admin.html و app.js و react.bundle.js و config.js ...) ثم أعد تحميل الصفحة (Ctrl+F5).<br><small>Missing or failed to load: ' + missing.join(", ") + '. Upload ALL files of the folder together, in the same folder, then hard-reload.</small></div></div>';
+    window.__missing = true; r.dataset.mounted = "diag";
+  }
+})();
+</script>
+<script>
+if (!window.__missing) try {
+  var r = document.getElementById("root"); r.innerHTML = "";
+  ReactDOM.createRoot(r).render(React.createElement(AdminApp));
+  r.dataset.mounted = "1";
+} catch (err) {
+  document.getElementById("root").innerHTML = '<div id="boot"><div><b>⚠️ Error</b><br><code style="direction:ltr;display:block;font-size:11px">' + (err && err.message) + '</code></div></div>';
+  console.error(err);
+}
+
+</script>
+</body>
+</html>
